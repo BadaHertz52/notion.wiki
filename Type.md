@@ -77,7 +77,7 @@
   };
   ```
 ### <div id="block"> 4) Block</div>
-#### <div id= "block-type> Block type </div>
+#### <div id= "block-type"> Block type </div>
 ```ts
   type Block = {
     id: string;

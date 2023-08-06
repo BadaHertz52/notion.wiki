@@ -21,7 +21,7 @@
  <a href="#side">3. Sides state에서 사용되는 타입들</a>
   *  <a href="side-state-type"> 1) Side State type </a>
   *  <a href="side-action-type"> 2) Side Action type </a>
-----
+
 ## <div id="notion"> 1.Notion state에서 사용되는 타입들</div>
 * Notion 상태? 
 

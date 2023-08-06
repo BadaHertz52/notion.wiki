@@ -211,7 +211,7 @@ type UserAction =
   };
   ```
 
-### <div id="side-action-type"> Side Action type </div>
+### <div id="side-action-type">2) Side Action type </div>
 
   ```typescript
   type SideAction = ReturnType<typeof change_side>;

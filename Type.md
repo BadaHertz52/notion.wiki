@@ -2,7 +2,7 @@
   <a href="#notion">1. Notion state에서 사용되는 타입들</a>
    * <a href="#notion-state"> 1) Notion state  </a> 
      * <a href="#notion-state-type"> Notion type </a> 
-     * <a href="#notion-action-type">Notion Action type </a>
+     * <a href="#notion-action-type"> Notion Action type </a>
    * <a href="#page-type">  2) Page type</a> 
    * <a href="#trash-type"> 3) Trash type</a>
    * <a href="#block"> 4) Block  </a>

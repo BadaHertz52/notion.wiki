@@ -1,9 +1,5 @@
 
 ## <div id="notion"> 1.Notion </div>
-* Notion 상태? 
-
-&nbsp; &nbsp; Notion state는 사이트에서 생성되는 page,block,comment들 에 대한 데이터를 가지고 있다.
-
 ### <div id="notion-state"> 1) Notion state  </div> 
 #### <div id="notion-state-type"> Notion state type </div> 
   ```typescript
@@ -178,8 +174,6 @@
 ```
 
 ## <div id="user"> 2.User </div>
-* User state?
- 해당 Notion을 사용하는 유저에 대한 데이터 (유저명,이메일,즐겨찾기 목록과 최근 방문한 페이지 목록)를 가집니다.
 
 ### <div id="user-state-type"> 1) User State type </div>
 
@@ -203,7 +197,6 @@ type UserAction =
 ```
 
 ## <div id="Side"> 3. Side </div>
-
 ### <div id="side-state-type"> 1) Side State type </div>
 
   ```typescript

@@ -1,7 +1,7 @@
 ## Index
-  <a href="#notion">1. Notion state에서 사용되는 타입들</a>
+  <a href="#notion">1. Notion </a>
    * <a href="#notion-state"> 1) Notion state  </a> 
-     * <a href="#notion-state-type"> Notion type </a> 
+     * <a href="#notion-state-type"> Notion state type </a> 
      * <a href="#notion-action-type"> Notion Action type </a>
    * <a href="#page-type">  2) Page type</a> 
    * <a href="#trash-type"> 3) Trash type</a>
@@ -14,21 +14,21 @@
      * <a href="#icon-type"> IconType</a> 
    * <a href="#comment-type">5) Comment type </a> 
 
-  <a href="#user"> 2. User state에서 사용되는 타입들</a>
+  <a href="#user"> 2. User  </a>
    * <a href="user-state-type"> 1) User State type </a>
    *  <a href="user-action-type"> 2) User Action type </a>
 
- <a href="#side">3. Sides state에서 사용되는 타입들</a>
+ <a href="#side">3. Side</a>
   *  <a href="side-state-type"> 1) Side State type </a>
   *  <a href="side-action-type"> 2) Side Action type </a>
 
-## <div id="notion"> 1.Notion state에서 사용되는 타입들</div>
+## <div id="notion"> 1.Notion </div>
 * Notion 상태? 
 
 &nbsp; &nbsp; Notion state는 사이트에서 생성되는 page,block,comment들 에 대한 데이터를 가지고 있다.
 
 ### <div id="notion-state"> 1) Notion state  </div> 
-#### <div id="notion-state-type"> Notion type </div> 
+#### <div id="notion-state-type"> Notion state type </div> 
   ```typescript
   type Notion = {
     //모든 page와 template의 id
@@ -200,7 +200,7 @@
   };
 ```
 
-## <div id="user"> 2.User state에서 사용되는 타입들 </div>
+## <div id="user"> 2.User </div>
 * User state?
  해당 Notion을 사용하는 유저에 대한 데이터 (유저명,이메일,즐겨찾기 목록과 최근 방문한 페이지 목록)를 가집니다.
 
@@ -225,7 +225,7 @@ type UserAction =
   | ReturnType<typeof clean_recent_page>;
 ```
 
-## <div id="Side"> 3. Side state에서 사용되는 타입들 </div>
+## <div id="Side"> 3. Side </div>
 
 ### <div id="side-state-type"> 1) Side State type </div>
 

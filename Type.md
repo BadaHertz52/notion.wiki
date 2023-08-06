@@ -1,4 +1,4 @@
-# Type
+#### Index
   <a href="#notion">1. Notion state에서 사용되는 타입들</a>
    * <a href="#notion-state"> 1) Notion state  </a> 
      * <a href="#notion-state-type"> Notion type </a> 

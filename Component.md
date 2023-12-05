@@ -80,7 +80,7 @@ comment가 달린 block의 경우 block의 오른편에 나타서 이를 클릭�
 ### Menu
    block에 대한 복제,삭제,이동,타입 변경,comment 추가,color 변경등을 할 수 있는 component
 
-### MobileBlockMenu
+### MobileMenu
   모바일 브라우저에서 특정 블록을 선택하면 해당 블럭에대한 여러 기능을 하는 메뉴 
 
    - 새로운 블록 추가

@@ -1,10 +1,11 @@
-### AllComments
+### AllComments ,AllCommentsContents
   페이지 내의 모든 comment를 보여주는 component
 
 ### BlockComment
 comment가 달린 block의 경우 block의 오른편에 나타서 이를 클릭하면 해당 comment를 보여주는 component
 
 ### BlockComponent ,BlockContentEditable
+
   - BlockComponent : EditableBlock component 의 자식 component이자 BlockContentEditable의 부모 component로 block의 type별 다른 html element를 보여줌
   - BlockContentEditable : block 의 content에 대한 component로 content를 수정할 수 있음
 

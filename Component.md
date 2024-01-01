@@ -1,156 +1,352 @@
-### AllComments ,AllCommentsContents
-  페이지 내의 모든 comment를 보여주는 component
+# block
 
-### BlockComment
-comment가 달린 block의 경우 block의 오른편에 나타서 이를 클릭하면 해당 comment를 보여주는 component
+### BlockBtn
 
-### BlockComponent ,BlockContentEditable
+todo, todo done, page, toggle 인 블럭들의 버튼
 
-  - BlockComponent : EditableBlock component 의 자식 component이자 BlockContentEditable의 부모 component로 block의 type별 다른 html element를 보여줌
-  - BlockContentEditable : block 의 content에 대한 component로 content를 수정할 수 있음
+### BlockContentEditable
 
-### BlockFn
-   웹 브라우저 환경에서 block에 마우스를 가져다 내면 block 왼편에 나타나는 component로 block을 생성하는 add 버튼과 Menu를 여는 버튼을 가짐
+블럭 내용의 수정을 담당
 
-### BlockStyler
-   block 의 일부 내용을 선택 시 나타나고, 일부 내용에 대한 스타일 변경,링크 추가, block의 타입 변경등을 담당
+### BlockContents ,ListItemMarker ,PageBlockContents,ImageBlockContents ,Contents
 
-### ColorInform, ColorMenu
-  block의 글자 색과 배경색을 변경할 수 있는 버튼인 ColorInform과 이들로 구성된 ColorMenu
-
-### CommandBlock
-  - block의 타입을 변경함
-  - 웹 브라우저에서 "/"를 선두로 block type을 작성함으로써 block type을 변경할 수 있음
-
-### CommentInput
-  - block에 대한 comment 를 작성 또는 수정할 수 있는 component
-### CommentBlock , Comment,Comments
-  - block에 대한 comment를 보여주고 수정 및 삭제할 수 있는 기능을 제공하는 component들
-  - CommentBlock :한개의 comment를 보여주고, CommentTool, CommentToolMore를 통해 comment에 대한 기능을 제공함
-  - Comment : CommentBlock으로 이루어지며 하나의 block에 대한 mainComment와 subComment를 보여줌
-  - Comments :Comment로 이루어지면 하나의 block에 대한 모든 comment를 보여줌
-
-### CommentTool, CommentToolMore
-  comment에 대한 도구 component로 comment의 type을 변경하고 comment를 수정 및 삭제하는 기능을 제공함
-
-### DiscardEditForm
- 수정 사항이 있을 때 해당 창을 벗어나려 할 때, 수정 사항을 취소할 것인지 아니면 반영할 것 인지에 대한 알림 창
-
+블록의 내용에 대한 컴포넌트
+```
+┣ BlockContents
+┃ ┣ ListItemMarker : list 타입의 블럭들의 마커
+┃ ┣ PageBlockContents : page 타입 블럭의 내용
+┃ ┣ ImageBlockContents : image 타입 블럭의 내용 (이미지 크기 조절하는 버튼과 이미지를 보여주는 ImageBox로 구성 )
+┃ ┗ Contents : 그 외의 타입 블럭의 내용
+```
 ### EditableBlock
-   BlockComponent의 부모 component로 block 의 type, block의 subBlocksId의 여부에 따라 다른 html을 보여줌
 
-### EmojiIcon
-   sprite로 담긴 이미지에서 특정 이모지의 이미지를 찾아서 이를 화면에 보여줌
+블럭의 구조와 스타일 관리
 
-### Export
-  - 현재 페이지를 pdf,html,markdown으로 내보낼 수 있는 기능을 담당
-  - 현재 페이지를 내보낼 때 해당 페이지의 subPage를 같이 내보낼 것 인지, 해당 페이지 내 이미지들도 같이 내보낼 것인지 선택할 수 있음
+### ImageBox
 
-### Favorites
-  유저의 즐겨찾기 목록을 보여줌
-
-### FontBtn
-  페이지에 전체적으로 적용될 수 있는 폰트 스타일에 대한 버튼으로, 클릭 시 페이지의 폰트 스타일이 해당 폰트로 변경됨
-
-### Frame
-   page를 화면에 보여줌
-
-### IconModal
-   아이콘을 추가,수정 시 사용됨
-
-### ImageContent
-  - block 타입이 image인 block의 image 파일을 보여주는 component
-  - 이미지 상하좌우에 있는 버튼을 통해 이미지의 사이즈를 조절할 수 있음
-
-### ItemTemplate
-  - 페이지로 가는 링크, 해당 페이지의 서브 페이지를 볼 수 있는 토글 버튼과 해당 페이지에 대한 도구 버튼을 담고 있는 component
-  - ListTemplate의 자식 component
-
-### LinkLoader
- BlockStyler에서 링크를 추가할 때 사용됨
+ImageBlockContents 에서 블럭의 이미지를 보여줌
 
 ### ListSub
-   type이 "numberListArr" 또는 "bulletListArr"인 block을 화면상에서 구현하는 데 사용됨
 
-### ListTemplate
-   즐겨찾기 목록처럼 페이지 목록을 화면에서 구현하는데 사용됨
+list 타입의 블럭트
 
-### Loader
-  icon이나 cover에서 image 파일을 사용할 경우 사용되는 component
+### MainBlock
 
-### Menu
-   block에 대한 복제,삭제,이동,타입 변경,comment 추가,color 변경등을 할 수 있는 component
+EditableBlock의 자식 요소인 mainBlock을 관리
 
-### MobileMenu
-  모바일 브라우저에서 특정 블록을 선택하면 해당 블럭에대한 여러 기능을 하는 메뉴 
+### MovingTargetBlock
 
-   - 새로운 블록 추가
-   - 해당 블록 삭제
-   - 해당 블록에 대한 comment 추가
-   - 해당 블록의 type 변경
-   - 해당 블록에 대한 폰트 색깔, 배경 색깔 설정
-   - Menu 창을 여는 기능
+블럭 이동시, 이동되는 블럭을 마우스/터치의 움직임에 따라 화면에 보여주는 컴포넌트
 
-### MobileSideBlockMenu
-   MobileBlockMenu 의 sideMenu
+# blockMenu
 
-### MoveTargetBlock
-   block의 위치를 이동 시킬 때, 이동되는 block을 화면상에 보여주는 component
+블럭에 대한 메뉴
 
-### NonePage
- 찾는 페이지가 없을 경우 이를 알리는 component
+### BlockQuickMenu
 
-### NotionHelmet
-  페이지별로 해당 페이지에 맞는 title, favicon, meta tag를 제공하는 component
+웹 브라우저 환경에서 블럭에 마우스를 가져다 내면 블럭 왼편에 나타나는 컴포넌트로 블럭을 생성하는 add 버튼과 Menu 컴포넌트를 여는 버튼을 가짐,
 
-### PageIcon
-  page.header.icon을 보여주는 component
+메뉴 버튼을 누른채로 마우스를 이동하면, 블럭을 원하는 위치로 이동시킬 수 있음
 
-### PageItem
-  - block에 특정 link를 삽입하는 LinkLoader의 자식 component로 page의 icon,title,path를 담고 있음
-  - 클릭 시 block에 해당 페이지애 대한 link가 추가됨
+### BlockStyler
 
-### PageMenu
-  block이나 page를 다른 page로 이동시킬 경우 page를 검색할때 검색 결과를 보여주고, block이나 page를 다른 page로 이동시켜줌
+블럭 의 일부 내용을 선택 시 나타나고, 일부 내용에 대한 스타일 변경,링크 추가, 블럭의 타입 변경등을 담당
 
-### Private
-   해당 유저의 notion에 모든 페이지가 화면상에 표시되도록하는 component
+### BlockStylerSideMenu
 
-### QuickFindBoard
-   Sidebar에서 page를 검색하고 page 클릭 시 해당 page를 열 수 있는 기능을 담당함
+BlockStyler의 사이드 메뉴
 
-### RecentPages
-  유저가 최근 방문한 페이지에 대한 정보를 담고 있는 component
+# color
 
-### Rename
-   page의 title이나 icon를 변경할 경우 나타나는 component로 해당 component를 통해 title이나 icon을 변경할 수 있음
+### ColorInform ,ColorMenu
+
+블럭의 글자 색과 배경색을 변경할 수 있는 버튼인 ColorInform과 이들로 구성된 ColorMenu
+
+# command
+
+### CommandInput
+
+"/"를 선두로 작성 시, CommandMenu 을 열고 글씨를 작성해 블럭 타입을 변경할 수 있음
+
+### CommandMenu
+
+블럭의 타입을 변경하는 메뉴
+
+# comment
+
+### AllComments ,AllCommentsContents
+
+열여져 있는 페이지의 모든 블럭의 커멘트를 보여주는 컴포넌트
+
+### BlockComment
+
+open인 상태인 커멘트가 달린 블럭의 경우, 블럭의 오른편에 나타나서 해당 컴포넌트를 클릭하면 커멘트를 볼 수 있음
+
+### Comment,CommentBlock ,Comments
+
+커멘트를 화면에 보여주는 컴포넌트
+```
+┣ Comments : 메인 커멘트와 그에 대한 커멘트인 서브 커멘트를 보여줌
+┗ Comment : 하나의 커멘트
+┗CommentBlock : 커멘트의 내용
+```
+### CommentInput
+
+커멘트를 추가하거나 편집할 수 있는 컴포넌트
+
+### CommentTool, CommentToolMore
+
+커멘트에 대한 도구로 커멘트 타입 변경, 수정 및 삭제를 할 수 있는 기능을 제공
 
 ### ResolveBtn
-  comment를 화면상에서 보여주는 "open" 또는 해당 comment가 해결되어서 화면상에 표시할 필요가 없는 "resolve"상태로 변경하는 버튼
 
-### Result
-   유저가 특정 페이지를 검색으로 찾을 때, 해당 검색 결과를 보여주는 component
+open인 커멘트를 resolve로 변경 하는 버튼
 
-### ScreenOnly 
-  시각적으로는 찾을 수 없지만, 스크린 리더를 통해서 특정 element에 대한 정보를 알 수 있도록 정보를 제공하는 component
+# containers
+
+## NotionContainer
+
+sideBar,Frame에 필요한 상태과 액션을 관리하는 컨테이너
+
+## TemplatesContainer
+
+template 에 필요한 상태과 액션을 관리하는 컨테이너
+
+# editor
+
+### Editor
+
+사이드 바를 제외한 나머지 부분으로 Frame와 TopBar로 구성됨
+
+# frame
+
+### Frame ,FrameInner
+
+페이지에 대한 컴포넌트
+
+# icon
+
+### EmojiIcon
+
+이모지인 아이콘에 대한 컴포넌트로, 해당 아이콘에 맞는 이모지를 찾아서 화면에 보여줌
+
+### IconMenu
+
+아이콘으로 사용할 수 있는 이모지를 선택할 수 있는 메뉴 컴포넌트
+
+### PageIcon
+
+페이지의 아이콘에 대한 컴포넌트
+
+# linkLoader
+
+### LinkLoader
+
+블록에 링크 삽입 시 사용되는 컴포넌트
+
+### PageItem
+
+블록에 삽입되는 페이지 리스트의 아이템
+
+# menu
+
+### Menu
+
+블럭의 메뉴로 복제,삭제,다른 페이지로 이동,타입 변경,커멘트 추가,컬러 변경등의 기능을 제공
+
+### MobileMenu
+
+모바일 브라우저에서의 블럭 메뉴로 새로운 블록 추가, 삭제 comment 추가, type 변경, 블록 색깔 변경등의 기능을 제공
+
+### MobileSideMenu
+
+MobileMenu의 사이드 메뉴
+
+# modals
+
+ModalPortal : Portal을 이용한 모달 관리
+
+- 모달
+  - BlockStylerModal
+  - CommandModal
+  - DiscardEditModal
+  - ExportModal
+  - FrameModal
+  - IconModal
+  - LoaderModal
+  - MobileSideMenuModal
+  - MovingBlockModal
+  - ModalSideBarModal
+  - TemplateModal
+  - TopBarModal
+
+# notion
+
+### Notion
+
+SideBar,Editor의 부모 컴포넌트
+
+### NotionHelmet
+
+페이지별로 해당 페이지에 맞는 title, favicon, meta tag를 제공하는 component
+
+# page
+
+### EmptyPageContent
+
+블럭이 없는 페이지의 내용에 대한 컴포넌트
+
+### NonePage
+
+유저가 작성한 페이지가 없는 경우를 위한 컴포넌트
+
+### PageHeader
+
+페이지의 아이콘,커버,타이들에 대한 컴포넌트
+
+# pageMenu
+
+### PageBtnList
+
+PageButton 의 모음
+
+### PageButton
+
+이동할 수 있는 페이지에 대한 버튼
+
+### PageMenu
+
+블럭이나 페이지를 다른 페이지로 이동시킬 경우 페이지를 검색할때 검색 결과를 보여주고, 다른 페이지로 이동시켜줌
+
+# result
+
+### Result, ResultList
+
+유저가 특정 페이지를 검색으로 찾을 때, 해당 검색 결과를 보여주는 컴포넌트
+
+# sideBar
+
+### Favorites
+
+유저의 즐겨찾기 목록
+
+### NewPageBtn
+
+새로운 페이지를 생성할 수 있는 버튼
+
+### PageList , PageListItem
+
+페이지 목록
+
+### Private
+
+유저의 모든 페이지를 화면상에 표시
+
+### QuickFindBoard
+
+사이드바에서 페이지를 검색하고, 특정 페이지를 열 수 있는 기능을 제공하는 컴포넌트
+
+### QuickFindBoardOptionBtn
+
+QuickFindBoard에서의 검색 옵션에 대한 컴포넌트
+
+### RecentPages
+
+유저가 최근 방문한 페이지
 
 ### SideBar
-  페이지 목록을 볼 수 있고, 페이지를 열 수 있으며 페이지의 icon,title을 수정할 수 있고 페이지를 생성,삭제할 수 있고 Templates,Trash,QuickFindBoard를 열 수 있음
+
+페이지 목록을 볼 수 있고, 페이지를 열 수 있으며 페이지의 아이콘 또는 타이틀을 수정할 수 있고 페이지를 생성,삭제할 수 있고 Templates,Trash,QuickFindBoard를 열 수 있음
+
+### SideBarFnGroup
+
+사이드바에서 제공하는 기능들에 대한 버튼 모음
 
 ### SideBarMoreFn
- SideBar에서 페이지 오른쪽의 버튼 클릭 시 나타나는 component로 해당 페이지 에 대한 여러 기능들(삭제,이동,즐겨찾기 추가 또는 제거등)을 제공
+
+웹 브라우저 환경에서 사이드바의 페이지 오른쪽의 버튼 클릭 시 나타나는 component로 해당 페이지 에 대한 여러 기능들(삭제,이동,즐겨찾기 추가 또는 제거등)을 제공
+
+# templates
+
+### NewTemplateBtn
+
+새로운 템플릿을 생성할 수 있는 버튼
+
+### Template
+
+### TemplateAlert
+
+템플릿 수정 또는 삭제에 대한 경고창
+
+### TemplateDeleteAlert
+
+템플릿 삭제에 대한 경고창
+
+### TemplateEditAlert
+
+템플릿 수정에 대한 경고창
 
 ### Templates
-   user의 template들을 보여주고, 수정하고 삭제할 수 있으면 새로운 template를 만들 수 있는 component
 
-### Time
-   block이나 page의 생성,수정등의 시간을 보여주는 component
+유저의 템플릿들을 보여주고, 수정하고 삭제할 수 있으면 새로운 템플릿을 만들 수 있는 컴포넌트로 TemplateSide, Template로 구성됨
+
+### TemplateSide
+
+사용할 수 있는 템플릿 목록
+
+### UseTemplateBtn
+
+해당 버튼 클릭 시, 해당 템플릿을 페이지에 사용할 수 있음
+
+# topBar
+
+### FontBtn
+
+페이지에 전체적으로 적용될 수 있는 폰트 스타일에 대한 버튼으로, 클릭 시 페이지의 폰트 스타일이 해당 폰트로 변경됨
 
 ### TopBar
-   Editor 상단에 위치하는 component로 페이지 경로 표시와 페이지에 대한 여러 기능을 담당하는 버튼들이 있음
+
+Editor 상단에 위치해 페이지 경로 표시와 페이지에 대한 여러 기능을 담당하는 버튼들이 있음
+
+### TopBarTool ,TopBarToolMore
+
+TopBar에서 제공하는 기능에 대한 버튼을 담고 있는 컴포넌트
+
+# trash
 
 ### Trash
-  삭제된 page들을 볼 수 있고 삭제된 page를 영구삭제하거나 복원할 수 있는 TrashResultItem을 자식 component로 가짐
+
+삭제된 페이지 목록과 삭제된 페이지를 영구삭제하거나 복원할 수 있는 기능을 제공
 
 ### TrashResultItem
- Trash에서 검색한 결과들을 보여주고, 삭제된 page의 영구삭제나 복원하는 기능을 제공
+
+삭제된 페이지를 영구삭제하거나 복원할 수 있는 버튼
+
+# DiscardEditForm
+
+템블릿의 수정된 사항이 있는 채로, 템플릿 창을 닫는 경우 수정된 사항을 취소하고 이전으로 복구할 것 인지 수정된 사항을 반영할 것 인지를 묻는 컴포넌트
+
+# Export
+
+현재 페이지를 pdf,html,markdown으로 내보낼 수 있는 기능을 담당,
+현재 페이지를 내보낼 때 해당 페이지의 subPage를 같이 내보낼 것 인지, 해당 페이지 내 이미지들도 같이 내보낼 것인지 선택할 수 있음
+
+# Img
+
+이미지 파일을 webp,jpeg로 변환하는 컴포넌트
+
+# Loader
+
+아이콘이나 페이지 커버에서 이미지 파일을 사용할 경우 사용되는 컴포넌트
+
+# Rename
+
+사이드 바의 페이지 목록이나 페이지 타입인 블록에서 페이지의 타이틀이나 아이콘을 변경할 때 사용되는 컴포넌트
+
+# ScreenOnly
+
+시각적으로는 찾을 수 없지만, 스크린 리더를 통해서 특정 요소에 대한 정보를 알 수 있도록 정보를 제공하는 컴포넌트
+
+# Time
+
+브럭이나 페이지의 생성 또는 수정등의 시간을 보여주는 컴포넌트

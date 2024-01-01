@@ -19,3 +19,9 @@
 `page_${createTime}`
 ```
 - createTime :페이지가 생성된 시간을 string 타입을 변경한 것
+
+# 글자 일부에 대한 커멘트 클래스 네임
+```
+const newId = `main_${생성기간}`; 
+text__btn-comment ${newId}
+```
